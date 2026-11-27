@@ -30,14 +30,16 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+        working-directory: ./travel-planner
 
       - name: Build project
         run: npm run build
+        working-directory: ./travel-planner
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./travel-planner/dist
 
   deploy:
     environment:
